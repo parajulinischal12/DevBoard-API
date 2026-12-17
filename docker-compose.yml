@@ -1,0 +1,17 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: devboard_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: devboard
+      POSTGRES_PASSWORD: devboard_password
+      POSTGRES_DB: devboard_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
