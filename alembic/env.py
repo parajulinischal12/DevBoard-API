@@ -7,11 +7,15 @@ from sqlalchemy import create_engine, pool
 from app.core.config import settings
 from app.database.base import Base
 
+from app.models.project import Project
+from app.models.task import Task
+from app.models.project_member import ProjectMember
+
 # Import models so their tables are registered in Base.metadata.
 from app.models.user import User
 
-# Mark the model import as intentionally used for Alembic metadata registration.
-_ = User
+# Mark the model imports as intentionally used for Alembic metadata registration.
+_ = (Project, Task, ProjectMember, User)
 
 
 config = context.config

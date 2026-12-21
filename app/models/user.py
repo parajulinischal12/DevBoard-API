@@ -8,6 +8,8 @@ from app.database.base import Base
 
 if TYPE_CHECKING:
   from app.models.project import Project
+  from app.models.project_member import ProjectMember
+  from app.models.task import Task
 
 
 class User(Base):
@@ -24,3 +26,5 @@ class User(Base):
   bio: Mapped[str | None] = mapped_column(String(500),nullable=True)
   phone_number: Mapped[str | None] = mapped_column(String(20),nullable=True,unique=True)
   owned_projects: Mapped[list["Project"]] = relationship(back_populates="owner")
+  assigned_tasks: Mapped[list["Task"]] = relationship(back_populates="assignee")
+  project_memberships: Mapped[list["ProjectMember"]] = relationship(back_populates="user")
